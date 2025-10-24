@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form onsubmit="return validation()" action="https://www.google.com">
+        <div>
+            <input type="text" placeholder="Enter name" id="name" />
+        </div>
+        <div>
+            <input type="email" placeholder="Enter email" id="email">
+        </div>
+        <div>
+            <input type="radio" id="gmale" name="gender" />
+            <label for="gmale">Male</label>
+            <input type="radio" id="gfemale" name="gender" />
+            <label for="gfemale">Female</label>
+
+        </div>
+        <div>
+            <input type="password" id="password" placeholder="Enter password" />
+        </div>
+        <button>Submit</button>
+    </form>
+    <script>
+        function validation() {
+            let name = document.getElementById("name").value
+            let email = document.getElementById("email").value
+            let male = document.getElementById("gmale").value
+            let female = document.getElementById("gfemale").value
+            console.log(male.chcked, female.checked)
+            let namecheck = /^[a-zA-Z]+[a-zA-Z ]+$/
+            let emailcheck = /^[a-zA-Z0-9.]+@[a-zA-Z0-9]+\.[a-z]{2,3}$/
+            let password = document.getElementById("password")
+            let passwordcheck = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W).{6,8}$/
+            if (name == "" || name.length < 3) {
+                alert("name cant be empty")
+                return false
+            }
+            if (!name.match(namecheck)) {  //!>>>avvakapothe
+                alert("name must carry only alphabets")
+                return false
+            }
+            if (!email.match(emailcheck)) {
+                alert("Invalid Email")
+                return false
+            }
+            if (male.checked == false && female.checked == false) {
+                alert("Select your gender")
+            }
+            if (!password.match(passwordcheck)) {
+                alert("Invalid password")
+                return false
+            }
+
+            return true
+        }
+
+
+
+    </script>
+</body>
+
+</html>
